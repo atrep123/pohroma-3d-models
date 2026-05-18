@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" font-family="'JetBrains Mono', 'Fira Code', monospace">
+  <defs>
+    <linearGradient id="bgArch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0c14"/>
+      <stop offset="100%" stop-color="#1a1d2e"/>
+    </linearGradient>
+    <radialGradient id="dialG" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </radialGradient>
+    <radialGradient id="esp2G" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+    <radialGradient id="ledG" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#831843"/>
+    </radialGradient>
+    <filter id="archGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="cb"/>
+      <feMerge>
+        <feMergeNode in="cb"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="lineGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="cb"/>
+      <feMerge>
+        <feMergeNode in="cb"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="archArrow" markerWidth="12" markerHeight="12" refX="11" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L11,3.5 z" fill="#00d9ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="600" fill="url(#bgArch)"/>
+
+  <g opacity="0.04" stroke="#00d9ff" stroke-width="0.5">
+    <line x1="0" y1="100" x2="1400" y2="100"/>
+    <line x1="0" y1="200" x2="1400" y2="200"/>
+    <line x1="0" y1="300" x2="1400" y2="300"/>
+    <line x1="0" y1="400" x2="1400" y2="400"/>
+    <line x1="0" y1="500" x2="1400" y2="500"/>
+  </g>
+
+  <text x="700" y="50" text-anchor="middle" fill="#a78bfa" font-size="26" font-weight="bold" filter="url(#archGlow)">🎮 KANON NA OPICE — Architektura s M5Dial</text>
+  <text x="700" y="78" text-anchor="middle" fill="#888" font-size="11" letter-spacing="3">M5DIAL (ESP32-S3) → LORA P2P → C6L RX → WS2812 LED</text>
+
+  <!-- M5Dial (left, big) -->
+  <g transform="translate(80, 260)">
+    <!-- Round screen base -->
+    <circle cx="100" cy="80" r="90" fill="url(#dialG)" stroke="#c4b5fd" stroke-width="3" filter="url(#archGlow)"/>
+    <!-- Inner screen -->
+    <circle cx="100" cy="80" r="60" fill="#0a0c14" stroke="#c4b5fd" stroke-width="2"/>
+    <!-- Scene label -->
+    <text x="100" y="65" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">SIGNÁL</text>
+    <text x="100" y="85" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">⚡</text>
+    <text x="100" y="105" text-anchor="middle" fill="#888" font-size="8">RSSI -67 dBm</text>
+    <!-- Bottom label -->
+    <text x="100" y="195" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">🎮 M5DIAL</text>
+    <text x="100" y="215" text-anchor="middle" fill="#c4b5fd" font-size="10">ESP32-S3 · 1,28" touch</text>
+    <text x="100" y="230" text-anchor="middle" fill="#c4b5fd" font-size="10">rotation + push button</text>
+  </g>
+
+  <!-- ESP32-C6L RX (center-right) -->
+  <g transform="translate(720, 280)">
+    <rect width="180" height="160" rx="12" fill="url(#esp2G)" stroke="#f87171" stroke-width="3" filter="url(#archGlow)"/>
+    <text x="90" y="35" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">📡 ESP32-C6L</text>
+    <text x="90" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">RX (v rekvizitě)</text>
+    <text x="90" y="80" text-anchor="middle" fill="#fff" font-size="10">LoRa SX1262</text>
+    <text x="90" y="98" text-anchor="middle" fill="#fff" font-size="10">SCENE presety v ROM</text>
+    <line x1="20" y1="110" x2="160" y2="110" stroke="#fff" stroke-width="0.5" opacity="0.3"/>
+    <text x="90" y="128" text-anchor="middle" fill="#fff" font-size="9">v propu</text>
+    <text x="90" y="145" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="bold">seq · CRC16 · ACK · dedup</text>
+  </g>
+
+  <!-- LED strip (right) -->
+  <g transform="translate(1060, 290)">
+    <rect width="240" height="140" rx="14" fill="url(#ledG)" stroke="#f9a8d4" stroke-width="3" filter="url(#archGlow)"/>
+    <text x="120" y="40" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">💡 WS2812 LED</text>
+    <circle cx="40" cy="70" r="6" fill="#ec4899" filter="url(#archGlow)"/>
+    <circle cx="70" cy="70" r="6" fill="#ec4899" filter="url(#archGlow)"/>
+    <circle cx="100" cy="70" r="6" fill="#ec4899" filter="url(#archGlow)"/>
+    <circle cx="130" cy="70" r="6" fill="#ec4899" filter="url(#archGlow)"/>
+    <circle cx="160" cy="70" r="6" fill="#ec4899" filter="url(#archGlow)"/>
+    <circle cx="190" cy="70" r="6" fill="#ec4899" filter="url(#archGlow)"/>
+    <text x="120" y="105" text-anchor="middle" fill="#fff" font-size="11">Grove G5 · 1-Wire</text>
+    <text x="120" y="124" text-anchor="middle" fill="#fce7f3" font-size="9">RGB efekty z preset bufferu</text>
+  </g>
+
+  <!-- LoRa connection (M5Dial to RX) -->
+  <g>
+    <path d="M 280 360 Q 500 340, 720 360" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#archArrow)" filter="url(#lineGlow)"/>
+    <text x="500" y="320" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="bold">📻 LoRa P2P 868 MHz</text>
+    <text x="500" y="338" text-anchor="middle" fill="#a78bfa" font-size="10">SCENE_X events · ne RGB stream</text>
+  </g>
+
+  <!-- 1-wire to LED -->
+  <g>
+    <path d="M 900 360 L 1060 360" fill="none" stroke="#ec4899" stroke-width="3" marker-end="url(#archArrow)" filter="url(#lineGlow)"/>
+    <text x="980" y="345" text-anchor="middle" fill="#ec4899" font-size="11" font-weight="bold">1-WIRE LED</text>
+  </g>
+
+  <!-- Kill switch -->
+  <g transform="translate(740, 480)">
+    <rect width="140" height="50" rx="8" fill="#000" stroke="#ef4444" stroke-width="3"/>
+    <text x="70" y="22" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="bold">🔴 KILL SWITCH</text>
+    <text x="70" y="40" text-anchor="middle" fill="#ef4444" font-size="9">fyzický, ne software</text>
+  </g>
+  <path d="M 810 480 L 810 440" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#archArrow)"/>
+
+  <!-- Top callout: KEY INSIGHT -->
+  <g transform="translate(80, 130)">
+    <rect width="1240" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2" opacity="0.95"/>
+    <text x="20" y="30" fill="#a78bfa" font-size="13" font-weight="bold">🎮 HLAVNÍ ARCHITEKTURA (produkční)</text>
+    <text x="20" y="52" fill="#fef3c7" font-size="11">M5Dial je <tspan fill="#a78bfa" font-weight="bold">dedikovaný hardware ovladač</tspan> — rotační encoder + 1,28" dotykový displej. Posílá LoRa packet <tspan fill="#ef4444" font-weight="bold">SCENE_X</tspan> přímo do RX.</text>
+    <text x="20" y="69" fill="#fef3c7" font-size="11">Žádné notifikace, žádný láhoudek baterie, žádná latence z OS. <tspan fill="#3df58a" font-weight="bold">Plně standalone</tspan>.</text>
+    <text x="20" y="89" fill="#94a3b8" font-size="10" font-style="italic">Android app je jen volitelný backup / dev tool — NEPOUŽÍVEJ ve show.</text>
+  </g>
+</svg>

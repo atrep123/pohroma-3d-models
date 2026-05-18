@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pohroma 3D viewer</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  :root {
+    --bg-dark: #0a0c14;
+    --bg-mid: #1a1d2e;
+    --cyan: #00d9ff;
+    --pink: #ff3d7f;
+    --green: #3df58a;
+    --yellow: #ffcc33;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 100%);
+    color: #fff;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,217,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,217,255,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  header {
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(0,217,255,0.2);
+    background: rgba(10,12,20,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0,217,255,0.6);
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 3px;
+  }
+  .meta {
+    font-size: 11px;
+    color: #888;
+    display: flex;
+    gap: 16px;
+  }
+  .meta strong { color: var(--pink); margin-left: 4px; }
+  .viewer-wrap {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+  model-viewer {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    --poster-color: transparent;
+  }
+  .controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    background: rgba(10,12,20,0.85);
+    border: 1px solid rgba(0,217,255,0.3);
+    padding: 8px;
+    border-radius: 8px;
+    z-index: 3;
+    backdrop-filter: blur(10px);
+  }
+  .btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 12px rgba(0,217,255,0.4);
+  }
+  .btn.active {
+    background: rgba(0,217,255,0.15);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .hotspot {
+    background: var(--cyan);
+    border: 2px solid #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(0,217,255,0.8);
+    animation: pulse 2s infinite;
+  }
+  .hotspot[slot="hotspot-2"] { background: var(--pink); box-shadow: 0 0 16px rgba(255,61,127,0.8); }
+  .hotspot[slot="hotspot-3"] { background: var(--green); box-shadow: 0 0 16px rgba(61,245,138,0.8); }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  .empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    z-index: 0;
+  }
+  .empty-state h2 {
+    color: var(--cyan);
+    margin-bottom: 12px;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  .empty-state p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 500px;
+  }
+  .empty-state code {
+    color: var(--yellow);
+    background: rgba(255,204,51,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: inherit;
+  }
+  .upload-zone {
+    margin-top: 24px;
+    padding: 32px;
+    border: 2px dashed rgba(0,217,255,0.4);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .upload-zone:hover {
+    border-color: var(--cyan);
+    background: rgba(0,217,255,0.05);
+  }
+  .upload-zone input { display: none; }
+  footer {
+    padding: 8px 16px;
+    font-size: 10px;
+    color: #555;
+    text-align: center;
+    border-top: 1px solid rgba(0,217,255,0.1);
+    background: rgba(10,12,20,0.8);
+    z-index: 2;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <div>
+    <div class="title">🎭 POHROMA · 3D VIEWER</div>
+    <div class="subtitle">SCÉNICKÉ REKVIZITY · CAD · PCB</div>
+  </div>
+  <div class="meta" id="meta">
+    <span>Status: <strong id="status">Čekám na model</strong></span>
+  </div>
+</header>
+
+<div class="viewer-wrap" id="viewerWrap">
+  <div class="empty-state" id="emptyState">
+    <h2>POHROMA 3D VIEWER</h2>
+    <p>
+      <strong style="color: var(--cyan);">Vyber bundled model nebo nahraj vlastní:</strong>
+    </p>
+    <div style="margin: 16px 0;"><strong style="color: var(--pink); font-size: 14px;">🎭 ASSEMBLY (Kanon na opice)</strong></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0;">
+      <button class="btn preset-btn" data-model="m5stack-models/KANON_Full_System_M5Dial.glb">🎯 Celý system M5Dial + RX + LED (PRODUKČNÍ)</button>
+      <button class="btn preset-btn" data-model="m5stack-models/KANON_Assembly_TX_M5Dial.glb">🎮 M5Dial TX (ovladač + bridge)</button>
+      <button class="btn preset-btn" data-model="m5stack-models/KANON_Assembly_RX.glb">📡 RX side (v rekvizitě)</button>
+      <button class="btn preset-btn" data-model="m5stack-models/KANON_Full_System.glb">📱 Variantní s telefonem (dev)</button>
+      <button class="btn preset-btn" data-model="m5stack-models/KANON_Assembly_TX.glb">📱 TX side s telefonem (dev)</button>
+    </div>
+    <div style="margin: 16px 0;"><strong style="color: var(--purple, #b366ff); font-size: 14px;">🎮 M5DIAL OVLADAČ (K130)</strong></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0;">
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Complete.glb">🎯 M5Dial complete</button>
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Panel.glb">Panel</button>
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Knob.glb">Knob (encoder)</button>
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Fixed_Ring.glb">Fixed ring</button>
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Button_Support_Ring.glb">Button ring</button>
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Screen_Stand.glb">Screen stand</button>
+      <button class="btn preset-btn" data-model="m5stack-models/M5Dial_Fastener.glb">Fastener</button>
+    </div>
+    <div style="margin: 16px 0;"><strong style="color: var(--cyan); font-size: 14px;">⚡ MODULY (M5Stack oficial)</strong></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0;">
+      <button class="btn preset-btn" data-model="m5stack-models/Stamp_C6LoRa.glb">Stamp C6LoRa</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Stamp-S3.glb">Stamp-S3</button>
+      <button class="btn preset-btn" data-model="m5stack-models/StickC.glb">StickC</button>
+      <button class="btn preset-btn" data-model="m5stack-models/StickC-Plus.glb">StickC-Plus</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Unit_RGB.glb">Unit RGB LED</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Atom_Mate.glb">Atom Mate</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Atomic_Battery_Base.glb">Atomic Battery</button>
+    </div>
+    <div style="margin: 16px 0;"><strong style="color: var(--green); font-size: 14px;">🔋 KOMPONENTY (procedurální)</strong></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0;">
+      <button class="btn preset-btn" data-model="m5stack-models/AA_Battery_Cell.glb">AA cell</button>
+      <button class="btn preset-btn" data-model="m5stack-models/AA_Battery_Holder_2x.glb">2× AA holder</button>
+      <button class="btn preset-btn" data-model="m5stack-models/AA_Battery_Holder_4x.glb">4× AA holder</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Li_Ion_18650.glb">18650 Li-Ion</button>
+      <button class="btn preset-btn" data-model="m5stack-models/WS2812_Strip_8LED.glb">WS2812 8-LED</button>
+      <button class="btn preset-btn" data-model="m5stack-models/WS2812_Strip_16LED.glb">WS2812 16-LED</button>
+      <button class="btn preset-btn" data-model="m5stack-models/SMA_Antenna_WiFi_84mm.glb">SMA WiFi 84mm</button>
+      <button class="btn preset-btn" data-model="m5stack-models/SMA_Antenna_LoRa_108mm.glb">SMA LoRa 108mm</button>
+    </div>
+    <div style="margin: 16px 0;"><strong style="color: var(--yellow); font-size: 13px;">🧱 GENERIC CASES</strong></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0;">
+      <button class="btn preset-btn" data-model="m5stack-models/Unit_Type_A.glb">Unit A</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Unit_Type_B.glb">Unit B</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Unit_Type_C.glb">Unit C</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Module_Type_A.glb">Module A</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Module_Type_B.glb">Module B</button>
+      <button class="btn preset-btn" data-model="m5stack-models/Atomic_Type_A.glb">Atomic A</button>
+    </div>
+    <p style="font-size: 12px; color: #666; margin: 8px 0;">— nebo —</p>
+    <label class="upload-zone" for="fileInput">
+      <div style="color: var(--cyan); font-size: 32px; margin-bottom: 8px;">⬆</div>
+      <div style="font-size: 13px;">Klik / přetáhni vlastní <code>.glb</code> / <code>.gltf</code></div>
+      <input type="file" id="fileInput" accept=".glb,.gltf">
+    </label>
+    <p style="font-size: 11px; color: #555; margin-top: 16px;">
+      URL param: <code>?model=URL</code> nebo <code>?model=m5stack-models/X.glb</code>
+    </p>
+  </div>
+</div>
+
+<div class="controls" id="controls" style="display: none;">
+  <button class="btn" id="resetBtn">↻ RESET</button>
+  <button class="btn active" id="rotateBtn">⟳ AUTO-ROTATE</button>
+  <button class="btn" id="bgBtn">🎨 POZADÍ</button>
+  <button class="btn" id="arBtn">📱 AR</button>
+  <button class="btn" id="fullBtn">⛶ FULLSCREEN</button>
+</div>
+
+<footer>
+  POHROMA WORKSHOP · MAKER · HARDWARE · DRAG-ROTATE · SCROLL-ZOO

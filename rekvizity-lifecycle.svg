@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" font-family="'JetBrains Mono', 'Fira Code', monospace">
+  <defs>
+    <linearGradient id="bgLifecycle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0c14"/>
+      <stop offset="100%" stop-color="#1a1d2e"/>
+    </linearGradient>
+    <filter id="lcGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="cb"/>
+      <feMerge>
+        <feMergeNode in="cb"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowFlow" markerWidth="14" markerHeight="14" refX="13" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L13,4 z" fill="#888"/>
+    </marker>
+    <marker id="arrowFail" markerWidth="14" markerHeight="14" refX="13" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L13,4 z" fill="#ff3d7f"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="600" fill="url(#bgLifecycle)"/>
+
+  <!-- subtle grid -->
+  <g opacity="0.04" stroke="#00d9ff" stroke-width="0.5">
+    <line x1="0" y1="100" x2="1400" y2="100"/>
+    <line x1="0" y1="200" x2="1400" y2="200"/>
+    <line x1="0" y1="300" x2="1400" y2="300"/>
+    <line x1="0" y1="400" x2="1400" y2="400"/>
+    <line x1="0" y1="500" x2="1400" y2="500"/>
+  </g>
+
+  <text x="700" y="50" text-anchor="middle" fill="#ff3d7f" font-size="28" font-weight="bold" filter="url(#lcGlow)">🎭 LIFECYCLE REKVIZITY</text>
+  <text x="700" y="76" text-anchor="middle" fill="#888" font-size="11" letter-spacing="3">8 STADIÍ · OD NÁVRHU PO ARCHIV</text>
+
+  <!-- Stage 1: Návrh -->
+  <g transform="translate(60, 240)">
+    <rect width="140" height="80" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">💡</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Návrh</text>
+    <text x="70" y="72" text-anchor="middle" fill="#d1d5db" font-size="9">sketch + brief</text>
+  </g>
+
+  <!-- Stage 2: CAD -->
+  <g transform="translate(220, 240)">
+    <rect width="140" height="80" rx="10" fill="#1e40af" stroke="#60a5fa" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">📐</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">CAD</text>
+    <text x="70" y="72" text-anchor="middle" fill="#bfdbfe" font-size="9">3D model + výkresy</text>
+  </g>
+
+  <!-- Stage 3: Tisk+výroba -->
+  <g transform="translate(380, 240)">
+    <rect width="140" height="80" rx="10" fill="#6b21a8" stroke="#c084fc" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">🔨</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Tisk + výroba</text>
+    <text x="70" y="72" text-anchor="middle" fill="#e9d5ff" font-size="9">3D / CNC / laser</text>
+  </g>
+
+  <!-- Stage 4: Elektronika -->
+  <g transform="translate(540, 240)">
+    <rect width="140" height="80" rx="10" fill="#a16207" stroke="#fbbf24" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">⚡</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Elektronika</text>
+    <text x="70" y="72" text-anchor="middle" fill="#fef3c7" font-size="9">PCB + osazení</text>
+  </g>
+
+  <!-- Stage 5: Programování -->
+  <g transform="translate(700, 240)">
+    <rect width="140" height="80" rx="10" fill="#9a3412" stroke="#fb923c" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">💻</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Programování</text>
+    <text x="70" y="72" text-anchor="middle" fill="#fed7aa" font-size="9">firmware ESP32</text>
+  </g>
+
+  <!-- Stage 6: Testy -->
+  <g transform="translate(860, 240)">
+    <rect width="140" height="80" rx="10" fill="#9d174d" stroke="#f472b6" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">🧪</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Testy</text>
+    <text x="70" y="72" text-anchor="middle" fill="#fce7f3" font-size="9">QA + reliability</text>
+  </g>
+
+  <!-- Stage 7: V provozu -->
+  <g transform="translate(1020, 220)">
+    <rect width="160" height="120" rx="12" fill="#15803d" stroke="#4ade80" stroke-width="3" filter="url(#lcGlow)"/>
+    <text x="80" y="42" text-anchor="middle" fill="#fff" font-size="28">🟢</text>
+    <text x="80" y="72" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">V provozu</text>
+    <text x="80" y="92" text-anchor="middle" fill="#bbf7d0" font-size="10">hraje na show</text>
+    <text x="80" y="108" text-anchor="middle" fill="#bbf7d0" font-size="9">↻ údržba mezi</text>
+  </g>
+
+  <!-- Stage 8: Archiv -->
+  <g transform="translate(1220, 240)">
+    <rect width="140" height="80" rx="10" fill="#3f3f46" stroke="#71717a" stroke-width="2"/>
+    <text x="70" y="32" text-anchor="middle" fill="#fff" font-size="22">📦</text>
+    <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Archiv</text>
+    <text x="70" y="72" text-anchor="middle" fill="#d4d4d8" font-size="9">konec produkce</text>
+  </g>
+
+  <!-- Flow arrows (forward) -->
+  <g stroke="#888" stroke-width="2" fill="none">
+    <line x1="200" y1="280" x2="218" y2="280" marker-end="url(#arrowFlow)"/>
+    <line x1="360" y1="280" x2="378" y2="280" marker-end="url(#arrowFlow)"/>
+    <line x1="520" y1="280" x2="538" y2="280" marker-end="url(#arrowFlow)"/>
+    <line x1="680" y1="280" x2="698" y2="280" marker-end="url(#arrowFlow)"/>
+    <line x1="840" y1="280" x2="858" y2="280" marker-end="url(#arrowFlow)"/>
+    <line x1="1000" y1="280" x2="1018" y2="280" marker-end="url(#arrowFlow)"/>
+    <line x1="1180" y1="280" x2="1218" y2="280" marker-end="url(#arrowFlow)"/>
+  </g>
+
+  <!-- Fail loops (back to Elektronika/Programování from Testy) -->
+  <g stroke="#ff3d7f" stroke-width="1.5" fill="none" stroke-dasharray="6,4">
+    <path d="M 930 240 Q 930 160, 750 160 Q 610 160, 610 240" marker-end="url(#arrowFail)"/>
+    <text x="730" y="148" text-anchor="middle" fill="#ff3d7f" font-size="10">❌ fail → fix</text>
+  </g>
+
+  <!-- Maintenance loop (V provozu → Tisk) -->
+  <g stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-dasharray="3,3">
+    <path d="M 1100 340 Q 1100 440, 700 440 Q 450 440, 450 320" marker-end="url(#arrowFail)"/>
+    <text x="780" y="460" text-anchor="middle" fill="#fbbf24" font-size="10">🔧 poškozeno → údržba</text>
+  </g>
+
+  <!-- Bottom legend -->
+  <g transform="translate(60, 510)">
+    <text fill="#888" font-size="11" font-weight="bold">PROPERTY V REKVIZITY DB:</text>
+    <text fill="#666" font-size="10" y="20">Stav výroby (8 hodnot) · Show reliability checkboxy · BOM cena (rollup z KiCad) · Pre-show checklist · Maintenance interval</text>
+  </g>
+  <g transform="translate(60, 555)">
+    <text fill="#666" font-size="10">První rekvizita: <tspan fill="#ff3d7f" font-weight="bold">KANON NA OPICE</tspan> · Stav: Testy · 2× ESP32-C6L · BLE → LoRa P2P · WS2812 LED</text>
+  </g>
+</svg>
